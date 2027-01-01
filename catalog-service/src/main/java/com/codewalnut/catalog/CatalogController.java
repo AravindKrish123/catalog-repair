@@ -1,4 +1,5 @@
 package com.codewalnut.catalog;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
@@ -14,11 +15,12 @@ public class CatalogController {
                                  @RequestParam(defaultValue="20") int size) {
         return service.search(q,category,page,size);
     }
-    public record VisibilityRequest(Boolean active) {}
     @PatchMapping("/{id}/visibility")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void visibility(@PathVariable String id, @RequestBody VisibilityRequest body) {
-        if(body.active()==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"active is required");
-        service.setVisibility(id,body.active());
+    public void visibility(@PathVariable String id, @RequestBody JsonNode body) {
+        if (body == null || !body.isObject() || !body.has("active") || !body.get("active").isBoolean()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "active must be a boolean");
+        }
+        service.setVisibility(id, body.get("active").booleanValue());
     }
 }

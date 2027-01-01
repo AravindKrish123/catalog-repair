@@ -18,10 +18,9 @@ public class LoginController {
     public record LoginResponse(String accessToken, String role) {}
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
-
-        UserAccount account=users.findById(request.username()).orElseThrow(
-            () -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Invalid credentials"));
+        UserAccount account = users.findById(request.username())
+            .filter(user -> passwords.matches(request.password(), user.passwordHash()))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
         return new LoginResponse(tokens.issue(account),account.role());
-
     }
 }
