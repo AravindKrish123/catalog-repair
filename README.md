@@ -104,3 +104,4 @@ Submit the solution branch or fork as instructed by the recruiter (PR preferred)
 - Clean Git status, no build outputs, secrets or private AI conversation transcripts.
 
 Stop at the timebox. Clearly mark completed, partial and outstanding items; honesty and prioritization matter. Optional extras do not compensate for core correctness. Be prepared for a live code walkthrough and a small follow-up change.
+krish
